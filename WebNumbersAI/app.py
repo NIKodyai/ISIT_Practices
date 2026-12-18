@@ -155,6 +155,14 @@ if __name__ == "__main__":
 
     logging.getLogger("werkzeug").setLevel(logging.ERROR)
 
+    # Загружаем обученную модель до запуска веб-сервера.
+    try:
+        load_model()
+    except FileNotFoundError:
+        print("ОШИБКА: файл number_crnn.pt не найден. Сначала запустите train.bat.")
+    except Exception as error:
+        print(f"ОШИБКА загрузки модели: {error}")
+
     print()
     print("================================")
     print("       HandwritingAI")
